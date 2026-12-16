@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Practical 3 - The Student Times</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #d8d3c7;
+            font-family: Georgia, serif;
+            color: #252525;
+            padding: 30px 15px;
+        }
+
+        .newspaper {
+            max-width: 1100px;
+            margin: auto;
+            background: #faf8f0;
+            padding: 35px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.18);
+        }
+
+        .top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            border-bottom: 1px solid black;
+            padding-bottom: 10px;
+        }
+
+        .logo {
+            text-align: center;
+            padding: 22px 0;
+            border-bottom: 5px double black;
+        }
+
+        .logo h1 {
+            font-size: 55px;
+            letter-spacing: 3px;
+        }
+
+        .logo p {
+            font-size: 13px;
+            letter-spacing: 4px;
+            margin-top: 8px;
+        }
+
+        .headline {
+            text-align: center;
+            padding: 28px 10px;
+            border-bottom: 1px solid black;
+        }
+
+        .headline h2 {
+            font-size: 36px;
+            line-height: 1.3;
+            margin-bottom: 12px;
+        }
+
+        .headline p {
+            font-size: 15px;
+            font-style: italic;
+        }
+
+        /* IMAGE SECTION */
+
+        .profile {
+            display: grid;
+            grid-template-columns: minmax(220px, 330px) 1fr;
+            gap: 30px;
+            margin-top: 30px;
+            align-items: start;
+        }
+
+        .photo-section {
+            width: 100%;
+            text-align: center;
+            padding: 8px;
+            background: #eeeae0;
+            border: 1px solid #333;
+        }
+
+        .main-image {
+            display: block;
+            width: 100%;
+            height: auto;
+            max-height: 650px;
+            object-fit: contain;
+            object-position: center;
+        }
+
+        .caption {
+            font-size: 13px;
+            font-style: italic;
+            margin-top: 10px;
+        }
+
+        /* INTRODUCTION */
+
+        .information h3 {
+            font-size: 27px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid black;
+            padding-bottom: 10px;
+        }
+
+        .information p {
+            font-size: 16px;
+            line-height: 1.8;
+            text-align: justify;
+            margin-bottom: 17px;
+        }
+
+        .section-title {
+            font-size: 25px;
+            margin: 30px 0 15px;
+            border-bottom: 2px solid black;
+            padding-bottom: 8px;
+        }
+
+        /* INFORMATION BOXES */
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .detail-box {
+            border: 1px solid #aaa;
+            padding: 17px;
+            background: #f5f2e9;
+        }
+
+        .detail-box h4 {
+            font-size: 17px;
+            margin-bottom: 8px;
+        }
+
+        .detail-box p {
+            font-size: 14px;
+            line-height: 1.7;
+        }
+
+        /* CAREER SECTION */
+
+        .career {
+            background: #eeeae0;
+            border-left: 5px solid #333;
+            padding: 22px;
+            margin-top: 25px;
+        }
+
+        .career h3 {
+            margin-bottom: 12px;
+            font-size: 23px;
+        }
+
+        .career p {
+            line-height: 1.8;
+            font-size: 16px;
+            text-align: justify;
+        }
+
+        .quote {
+            margin-top: 30px;
+            padding: 22px;
+            border-top: 2px solid black;
+            border-bottom: 2px solid black;
+            text-align: center;
+            font-size: 21px;
+            font-style: italic;
+        }
+
+        footer {
+            margin-top: 25px;
+            padding-top: 15px;
+            border-top: 4px double black;
+            text-align: center;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* MOBILE RESPONSIVE */
+
+        @media(max-width: 700px) {
+
+            .profile {
+                grid-template-columns: 1fr;
+            }
+
+            .photo-section {
+                max-width: 350px;
+                margin: auto;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .logo h1 {
+                font-size: 35px;
+            }
+
+            .headline h2 {
+                font-size: 27px;
+            }
+
+            .newspaper {
+                padding: 20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="newspaper">
+
+    <div class="top">
+        <span>STUDENT SPECIAL EDITION</span>
+        <span>DECEMBER 2026</span>
+    </div>
+
+    <header class="logo">
+        <h1>THE STUDENT TIMES</h1>
+        <p>EDUCATION | TECHNOLOGY | INNOVATION</p>
+    </header>
+
+    <section class="headline">
+        <h2>Meet Aachal Gupta: A Young Mind Exploring Technology</h2>
+        <p>A journey of learning, creativity and ambition in the digital world.</p>
+    </section>
+
+    <!-- AI IMAGE -->
+
+    <div class="profile">
+
+        <div class="photo-section">
+
+            <img src="data.jpg"
+                 alt="Artificial Intelligence and Technology"
+                 class="main-image">
+
+            <p class="caption">
+                Artificial Intelligence: Exploring the future of technology.
+            </p>
+
+        </div>
+
+        <!-- INTRODUCTION -->
+
+        <div class="information">
+
+            <h3>About Aachal Gupta</h3>
+
+            <p>
+                Aachal Gupta is a Computer Science student who is
+                enthusiastic about technology, innovation and
+                continuous learning. She believes that knowledge,
+                creativity and dedication are important for building
+                a successful future.
+            </p>
+
+            <p>
+                She enjoys exploring new technologies and understanding
+                how digital solutions can make everyday tasks easier.
+                Her academic journey has helped her develop an interest
+                in programming, web development and data management.
+            </p>
+
+            <p>
+                Along with her studies, she is exploring Artificial
+                Intelligence and Data Analytics to understand how
+                technology and information can create meaningful
+                changes in different industries.
+            </p>
+
+        </div>
+
+    </div>
+
+    <h3 class="section-title">Education & Technical Interests</h3>
+
+    <div class="details">
+
+        <div class="detail-box">
+            <h4>Education</h4>
+            <p>
+                Currently pursuing B.Sc. Computer Science and
+                developing knowledge of computer applications
+                and information technology.
+            </p>
+        </div>
+
+        <div class="detail-box">
+            <h4>Programming Skills</h4>
+            <p>
+                Learning Python programming, HTML, CSS and
+                basic programming concepts to build practical
+                and creative applications.
+            </p>
+        </div>
+
+        <div class="detail-box">
+            <h4>Data Analytics</h4>
+            <p>
+                Interested in analysing data, discovering patterns,
+                understanding trends and presenting meaningful
+                information through visualisation.
+            </p>
+        </div>
+
+        <div class="detail-box">
+            <h4>Artificial Intelligence</h4>
+            <p>
+                Exploring AI concepts and learning how intelligent
+                technologies can support innovation and
+                solve real-world problems.
+            </p>
+        </div>
+
+        <div class="detail-box">
+            <h4>Personal Strengths</h4>
+            <p>
+                Creativity, curiosity, logical thinking,
+                problem-solving and willingness to learn
+                new skills.
+            </p>
+        </div>
+
+        <div class="detail-box">
+            <h4>Professional Development</h4>
+            <p>
+                Focused on improving technical knowledge,
+                communication skills and practical experience
+                for future opportunities.
+            </p>
+        </div>
+
+    </div>
+
+    <div class="career">
+
+        <h3>A Vision for the Future</h3>
+
+        <p>
+            Aachal aims to build a successful career in Data Analytics
+            and aspires to work with a reputed multinational company.
+            Her ambition is to become a skilled Data Analyst, work on
+            real-world business projects and transform raw data into
+            useful insights. She believes that continuous improvement,
+            practical knowledge and dedication will help her achieve
+            her professional goals.
+        </p>
+
+    </div>
+
+    <div class="quote">
+        "Dream big, keep learning and turn knowledge into opportunities."
+    </div>
+
+    <footer>
+        THE STUDENT TIMES | CREATED BY AACHAL GUPTA | 2026
+    </footer>
+
+</div>
+
+</body>
+</html>

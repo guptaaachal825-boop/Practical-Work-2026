@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My First Web Page | Aachal Gupta</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f3faf4;
+            color: #333;
+        }
+
+        header {
+            background: white;
+            padding: 22px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.06);
+        }
+
+        header h2 {
+            color: #368653;
+            font-size: 25px;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #444;
+            margin-left: 25px;
+            font-weight: bold;
+        }
+
+        nav a:hover {
+            color: #368653;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: linear-gradient(135deg, #d9f3df, #f0faf2, #e3f5e7);
+        }
+
+        .hero h4 {
+            color: #368653;
+            letter-spacing: 4px;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            color: #263c2e;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #368653;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #607567;
+            line-height: 1.7;
+        }
+
+        .hero button {
+            background: #368653;
+            color: white;
+            border: none;
+            padding: 14px 28px;
+            margin-top: 25px;
+            border-radius: 30px;
+            font-size: 15px;
+            cursor: pointer;
+        }
+
+        .hero button:hover {
+            background: #246b3d;
+        }
+
+        .section {
+            padding: 65px 9%;
+        }
+
+        .section h2 {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 15px;
+            color: #263c2e;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #77877b;
+            margin-bottom: 40px;
+        }
+
+        .intro {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 22px;
+        }
+
+        .card {
+            background: white;
+            padding: 27px;
+            border-radius: 15px;
+            border: 1px solid #dcefe0;
+            box-shadow: 0 5px 18px rgba(54,134,83,0.07);
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(54,134,83,0.15);
+        }
+
+        .card h3 {
+            color: #368653;
+            margin-bottom: 13px;
+            font-size: 19px;
+        }
+
+        .card p {
+            line-height: 1.8;
+            color: #66736a;
+            font-size: 15px;
+        }
+
+        .career {
+            background: #e2f3e6;
+            padding: 50px 10%;
+            text-align: center;
+        }
+
+        .career h2 {
+            color: #286c40;
+            margin-bottom: 15px;
+        }
+
+        .career p {
+            color: #586d5e;
+            line-height: 1.9;
+            font-size: 16px;
+        }
+
+        footer {
+            background: #286c40;
+            text-align: center;
+            padding: 25px;
+            color: white;
+        }
+
+        @media(max-width: 650px) {
+
+            header {
+                flex-direction: column;
+                gap: 18px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+
+        <h2>AACHAL GUPTA</h2>
+
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#about">About</a>
+            <a href="#career">Career</a>
+        </nav>
+
+    </header>
+
+
+    <section class="hero" id="home">
+
+        <h4>WELCOME TO MY FIRST WEB PAGE</h4>
+
+        <h1>Hello, I'm <span>Aachal Gupta!</span></h1>
+
+        <p>
+            A Computer Science Student | Technology Enthusiast<br>
+            Exploring Data Analytics and Building My Future.
+        </p>
+
+        <button onclick="document.getElementById('about').scrollIntoView({behavior:'smooth'})">
+            Explore About Me
+        </button>
+
+    </section>
+
+
+    <section class="section" id="about">
+
+        <h2>About Myself</h2>
+
+        <p class="subtitle">
+            Get to know more about my education, interests and ambitions.
+        </p>
+
+        <div class="intro">
+
+            <div class="card">
+                <h3>01. About Me</h3>
+                <p>
+                    My name is Aachal Gupta. I am a passionate student
+                    interested in technology, innovation and continuous learning.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>02. Education</h3>
+                <p>
+                    I am pursuing my studies in Computer Science and
+                    developing my knowledge of programming and information technology.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>03. Interest in Data Analytics</h3>
+                <p>
+                    I am particularly interested in Data Analytics because
+                    I enjoy working with data, discovering patterns and finding meaningful insights.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>04. Technical Skills</h3>
+                <p>
+                    I am learning Python, HTML, CSS and database management
+                    to strengthen my technical foundation.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>05. Problem Solving</h3>
+                <p>
+                    I enjoy solving problems, exploring new ideas and
+                    finding effective solutions through logical thinking.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>06. Learning Mindset</h3>
+                <p>
+                    I believe in continuous learning and always look
+                    for opportunities to improve my technical and professional skills.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>07. Career Interest</h3>
+                <p>
+                    My career goal is to build a successful career
+                    in the field of Data Analytics.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>08. Future Ambition</h3>
+                <p>
+                    I aspire to work with a reputed multinational company
+                    where I can contribute to real-world data-driven projects.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>09. Professional Growth</h3>
+                <p>
+                    I want to gain industry experience, work with professional
+                    teams and learn advanced data analytics technologies.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>10. My Vision</h3>
+                <p>
+                    My vision is to become a skilled Data Analyst who can
+                    transform raw data into meaningful insights and support better business decisions.
+                </p>
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section class="career" id="career">
+
+        <h2>My Career Vision</h2>
+
+        <p>
+            I dream of building my career in Data Analytics and working
+            with a leading global company. I want to use technology,
+            analytical thinking and data-driven knowledge to solve
+            real-world business problems and create a positive impact.
+        </p>
+
+    </section>
+
+
+    <footer>
+        <p>© 2026 Aachal Gupta | My First Web Page</p>
+        <p>Designed with HTML and CSS</p>
+    </footer>
+
+</body>
+</html>

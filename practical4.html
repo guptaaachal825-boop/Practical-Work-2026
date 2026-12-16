@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Practical 4 | HTML Tags Magazine</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #faf8ff;
+            color: #303047;
+        }
+
+        .page {
+            max-width: 1200px;
+            margin: auto;
+            padding: 25px;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+            border-bottom: 1px solid #e8e1f1;
+        }
+
+        .brand {
+            font-size: 19px;
+            font-weight: bold;
+            letter-spacing: 2px;
+            color: #8064b5;
+        }
+
+        .edition {
+            color: #9991a8;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .hero {
+            margin-top: 35px;
+            padding: 75px 55px;
+            border-radius: 28px;
+            background: linear-gradient(120deg, #e9e1ff, #fce9e3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero:after {
+            content: "</>";
+            position: absolute;
+            right: 45px;
+            bottom: -35px;
+            font-size: 180px;
+            font-weight: bold;
+            color: rgba(128, 100, 181, 0.10);
+        }
+
+        .hero small {
+            color: #8064b5;
+            font-weight: bold;
+            letter-spacing: 4px;
+        }
+
+        .hero h1 {
+            font-size: clamp(45px, 8vw, 85px);
+            line-height: 1.05;
+            margin: 25px 0;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 span {
+            color: #8064b5;
+        }
+
+        .hero p {
+            max-width: 580px;
+            line-height: 1.9;
+            color: #68627b;
+            font-size: 16px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .intro {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 35px;
+            padding: 65px 15px;
+        }
+
+        .intro h2 {
+            font-size: 29px;
+            color: #8064b5;
+        }
+
+        .intro p {
+            line-height: 1.9;
+            color: #716d7c;
+        }
+
+        .heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: end;
+            padding: 20px 10px 30px;
+        }
+
+        .heading h2 {
+            font-size: 32px;
+        }
+
+        .heading span {
+            color: #a69ab9;
+            font-size: 13px;
+        }
+
+        .tag-row {
+            display: grid;
+            grid-template-columns: 100px 230px 1fr;
+            gap: 25px;
+            align-items: center;
+            padding: 28px 25px;
+            border-bottom: 1px solid #e9e4ef;
+            transition: 0.3s;
+        }
+
+        .tag-row:hover {
+            background: white;
+            border-radius: 15px;
+            transform: translateX(5px);
+        }
+
+        .number {
+            font-size: 38px;
+            font-weight: bold;
+            color: #d5c9e9;
+        }
+
+        .tag-name {
+            font-family: monospace;
+            font-size: 25px;
+            font-weight: bold;
+            color: #8064b5;
+        }
+
+        .description h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .description p {
+            color: #777284;
+            font-size: 14px;
+            line-height: 1.7;
+            margin-bottom: 10px;
+        }
+
+        .code {
+            display: inline-block;
+            background: #f0ebfa;
+            color: #7054a5;
+            padding: 8px 13px;
+            border-radius: 7px;
+            font-family: monospace;
+            font-size: 13px;
+        }
+
+        .tag-row:nth-child(4n+1) .number {
+            color: #edc5b7;
+        }
+
+        .tag-row:nth-child(4n+1) .tag-name {
+            color: #d58c74;
+        }
+
+        .tag-row:nth-child(4n+1) .code {
+            background: #fff0e9;
+            color: #b87862;
+        }
+
+        .tag-row:nth-child(4n+2) .number {
+            color: #b8d9cd;
+        }
+
+        .tag-row:nth-child(4n+2) .tag-name {
+            color: #5c9a83;
+        }
+
+        .tag-row:nth-child(4n+2) .code {
+            background: #e9f7f0;
+            color: #47866e;
+        }
+
+        .tag-row:nth-child(4n+3) .number {
+            color: #c9c3ed;
+        }
+
+        .tag-row:nth-child(4n+3) .tag-name {
+            color: #8276bf;
+        }
+
+        .tag-row:nth-child(4n+3) .code {
+            background: #f0edff;
+            color: #7568ae;
+        }
+
+        .closing {
+            margin-top: 65px;
+            padding: 55px;
+            border-radius: 25px;
+            background: #e5f3ee;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .closing h2 {
+            font-size: 35px;
+            color: #47866e;
+            margin-bottom: 15px;
+        }
+
+        .closing p {
+            max-width: 650px;
+            line-height: 1.8;
+            color: #647d72;
+        }
+
+        .closing .symbol {
+            font-size: 75px;
+            color: #a3cdbb;
+            font-weight: bold;
+        }
+
+        footer {
+            padding: 30px 5px;
+            display: flex;
+            justify-content: space-between;
+            color: #9b94a8;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        @media(max-width: 700px) {
+            .hero {
+                padding: 50px 25px;
+            }
+
+            .intro {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+
+            .tag-row {
+                grid-template-columns: 55px 1fr;
+                gap: 12px;
+            }
+
+            .description {
+                grid-column: 2;
+            }
+
+            .number {
+                font-size: 28px;
+            }
+
+            .tag-name {
+                font-size: 22px;
+            }
+
+            .closing {
+                padding: 30px;
+            }
+
+            .closing .symbol {
+                display: none;
+            }
+
+            footer {
+                gap: 12px;
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="page">
+
+    <header>
+        <div class="brand">THE WEB JOURNAL</div>
+        <div class="edition">STUDENT EDITION / 2026</div>
+    </header>
+
+    <section class="hero">
+
+        <small>WEB DEVELOPMENT • PRACTICAL 04</small>
+
+        <h1>
+            The Art of<br>
+            <span>HTML Tags.</span>
+        </h1>
+
+        <p>
+            Explore the essential building blocks of web development.
+            A visual guide to 15 HTML tags, their functions and
+            practical examples.
+        </p>
+
+    </section>
+
+    <section class="intro">
+
+        <h2>01 / What is HTML?</h2>
+
+        <p>
+            HTML stands for HyperText Markup Language. It is the standard
+            markup language used to create and structure webpages.
+            HTML tags define different elements such as headings,
+            paragraphs, images, links and lists. It provides the
+            foundation of every website and works with CSS and
+            JavaScript to create modern web experiences.
+        </p>
+
+    </section>
+
+    <div class="heading">
+        <h2>15 Essential Tags</h2>
+        <span>THE COMPLETE COLLECTION</span>
+    </div>
+
+    <section>
+
+        <div class="tag-row">
+            <div class="number">01</div>
+            <div class="tag-name">&lt;html&gt;</div>
+            <div class="description">
+                <h3>Root Element</h3>
+                <p>Defines the root of an HTML document and contains all other HTML elements.</p>
+                <div class="code">&lt;html&gt; ... &lt;/html&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">02</div>
+            <div class="tag-name">&lt;head&gt;</div>
+            <div class="description">
+                <h3>Document Information</h3>
+                <p>Contains metadata, stylesheets and other information about the webpage.</p>
+                <div class="code">&lt;head&gt; ... &lt;/head&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">03</div>
+            <div class="tag-name">&lt;title&gt;</div>
+            <div class="description">
+                <h3>Page Title</h3>
+                <p>Defines the title that appears in the browser tab.</p>
+                <div class="code">&lt;title&gt;My Website&lt;/title&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">04</div>
+            <div class="tag-name">&lt;body&gt;</div>
+            <div class="description">
+                <h3>Visible Content</h3>
+                <p>Contains all the visible content displayed inside a webpage.</p>
+                <div class="code">&lt;body&gt; ... &lt;/body&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">05</div>
+            <div class="tag-name">&lt;h1&gt;</div>
+            <div class="description">
+                <h3>Main Heading</h3>
+                <p>Defines the main heading of a webpage or section.</p>
+                <div class="code">&lt;h1&gt;Welcome&lt;/h1&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">06</div>
+            <div class="tag-name">&lt;h2&gt;</div>
+            <div class="description">
+                <h3>Subheading</h3>
+                <p>Defines a second-level heading used for organising content.</p>
+                <div class="code">&lt;h2&gt;About Us&lt;/h2&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">07</div>
+            <div class="tag-name">&lt;p&gt;</div>
+            <div class="description">
+                <h3>Paragraph</h3>
+                <p>Defines a paragraph of text on a webpage.</p>
+                <div class="code">&lt;p&gt;Hello World&lt;/p&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">08</div>
+            <div class="tag-name">&lt;br&gt;</div>
+            <div class="description">
+                <h3>Line Break</h3>
+                <p>Moves the following text to a new line.</p>
+                <div class="code">Hello&lt;br&gt;World</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">09</div>
+            <div class="tag-name">&lt;hr&gt;</div>
+            <div class="description">
+                <h3>Horizontal Rule</h3>
+                <p>Creates a thematic break between different sections of content.</p>
+                <div class="code">&lt;hr&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">10</div>
+            <div class="tag-name">&lt;a&gt;</div>
+            <div class="description">
+                <h3>Anchor / Link</h3>
+                <p>Creates a hyperlink that connects one webpage or resource to another.</p>
+                <div class="code">&lt;a href="page.html"&gt;Visit&lt;/a&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">11</div>
+            <div class="tag-name">&lt;img&gt;</div>
+            <div class="description">
+                <h3>Image</h3>
+                <p>Embeds an image into a webpage using its source path.</p>
+                <div class="code">&lt;img src="photo.jpg"&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">12</div>
+            <div class="tag-name">&lt;ul&gt;</div>
+            <div class="description">
+                <h3>Unordered List</h3>
+                <p>Creates a list in which items are displayed with bullet points.</p>
+                <div class="code">&lt;ul&gt; ... &lt;/ul&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">13</div>
+            <div class="tag-name">&lt;ol&gt;</div>
+            <div class="description">
+                <h3>Ordered List</h3>
+                <p>Creates a numbered or ordered list of items.</p>
+                <div class="code">&lt;ol&gt; ... &lt;/ol&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">14</div>
+            <div class="tag-name">&lt;li&gt;</div>
+            <div class="description">
+                <h3>List Item</h3>
+                <p>Defines an individual item inside an ordered or unordered list.</p>
+                <div class="code">&lt;li&gt;Apple&lt;/li&gt;</div>
+            </div>
+        </div>
+
+        <div class="tag-row">
+            <div class="number">15</div>
+            <div class="tag-name">&lt;div&gt;</div>
+            <div class="description">
+                <h3>Division / Container</h3>
+                <p>Groups HTML elements together into a block or section.</p>
+                <div class="code">&lt;div&gt;Content&lt;/div&gt;</div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="closing">
+        <div>
+            <h2>Every Website Starts Somewhere.</h2>
+            <p>
+                Learning HTML is the first step towards web development.
+                These 15 tags help us understand how webpages are
+                structured and how different elements work together.
+            </p>
+        </div>
+
+        <div class="symbol">&lt;/&gt;</div>
+    </section>
+
+    <footer>
+        <span>CREATED BY AACHAL GUPTA</span>
+        <span>HTML FUNDAMENTALS • PRACTICAL 04</span>
+    </footer>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Practical 5 - FreshMart Grocery Store</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f7f9f2;
+            color: #26352c;
+        }
+
+        header {
+            background: #ffffff;
+            padding: 22px 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e8eee4;
+        }
+
+        .logo {
+            font-size: 27px;
+            font-weight: bold;
+            color: #34875b;
+        }
+
+        .logo span {
+            color: #e5a83d;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #56645a;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        .hero {
+            margin: 30px auto;
+            width: 88%;
+            padding: 55px;
+            border-radius: 25px;
+            background: linear-gradient(110deg, #e5f4df, #fff3d7);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .hero h1 {
+            font-size: 48px;
+            line-height: 1.2;
+            color: #286b46;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #657568;
+            line-height: 1.8;
+            max-width: 480px;
+        }
+
+        .hero-icon {
+            font-size: 115px;
+        }
+
+        .section {
+            width: 88%;
+            margin: 55px auto;
+        }
+
+        .section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+
+        .section-heading h2 {
+            font-size: 29px;
+        }
+
+        .section-heading span {
+            color: #78917d;
+            font-size: 13px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 18px;
+        }
+
+        .product {
+            background: white;
+            border: 1px solid #e8eee4;
+            border-radius: 17px;
+            padding: 20px 13px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .product:hover {
+            transform: translateY(-7px);
+            box-shadow: 0 10px 25px rgba(53, 105, 67, 0.10);
+        }
+
+        .product-image {
+            height: 115px;
+            background: #f2f7ed;
+            border-radius: 13px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 65px;
+            margin-bottom: 17px;
+        }
+
+        .product h3 {
+            font-size: 16px;
+            margin-bottom: 8px;
+        }
+
+        .product p {
+            color: #89968b;
+            font-size: 12px;
+            margin-bottom: 13px;
+        }
+
+        .price {
+            color: #34875b;
+            font-size: 18px;
+            font-weight: bold;
+        }
+
+        .offer {
+            background: #fff0d5;
+            color: #b17b27;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 11px;
+            display: inline-block;
+            margin-bottom: 12px;
+        }
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        .category {
+            background: #e8f3e5;
+            padding: 23px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .category:nth-child(2) {
+            background: #fff0dc;
+        }
+
+        .category:nth-child(3) {
+            background: #eee9fa;
+        }
+
+        .category:nth-child(4) {
+            background: #fce8e8;
+        }
+
+        .category h3 {
+            margin-top: 10px;
+            font-size: 15px;
+        }
+
+        .category div {
+            font-size: 35px;
+        }
+
+        .banner {
+            background: #286b46;
+            color: white;
+            border-radius: 20px;
+            padding: 35px;
+            text-align: center;
+            margin-top: 55px;
+        }
+
+        .banner h2 {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .banner p {
+            color: #dceee0;
+            line-height: 1.7;
+        }
+
+        footer {
+            margin-top: 60px;
+            background: #203d2d;
+            color: white;
+            padding: 30px 7%;
+            text-align: center;
+        }
+
+        footer p {
+            color: #c3d5c8;
+            margin-top: 10px;
+            font-size: 13px;
+        }
+
+        @media(max-width: 900px) {
+            .products {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+        }
+
+        @media(max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 8px;
+            }
+
+            .hero {
+                padding: 30px;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .hero-icon {
+                font-size: 75px;
+            }
+
+            .products {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">Fresh<span>Mart.</span></div>
+
+    <nav>
+        <a href="#">Home</a>
+        <a href="#categories">Categories</a>
+        <a href="#products">Products</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero">
+
+    <div>
+        <h1>Fresh Choices.<br>Happy Living.</h1>
+
+        <p>
+            Welcome to FreshMart, your friendly grocery store.
+            Explore fresh fruits, vegetables, dairy products and
+            everyday essentials at affordable prices.
+        </p>
+    </div>
+
+    <div class="hero-icon">🛒🥑</div>
+
+</section>
+
+<section class="section" id="categories">
+
+    <div class="section-heading">
+        <h2>Shop By Category</h2>
+        <span>EXPLORE OUR COLLECTION</span>
+    </div>
+
+    <div class="categories">
+
+        <div class="category">
+            <div>🍎</div>
+            <h3>Fresh Fruits</h3>
+        </div>
+
+        <div class="category">
+            <div>🥦</div>
+            <h3>Vegetables</h3>
+        </div>
+
+        <div class="category">
+            <div>🥛</div>
+            <h3>Dairy Products</h3>
+        </div>
+
+        <div class="category">
+            <div>🍞</div>
+            <h3>Daily Essentials</h3>
+        </div>
+
+    </div>
+
+</section>
+
+<section class="section" id="products">
+
+    <div class="section-heading">
+        <h2>Our Grocery Collection</h2>
+        <span>15 EVERYDAY PRODUCTS</span>
+    </div>
+
+    <div class="products">
+
+        <div class="product">
+            <div class="product-image">🍎</div>
+            <span class="offer">Fresh Pick</span>
+            <h3>Apples</h3>
+            <p>1 Kg | Fruits</p>
+            <div class="price">₹140</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🍌</div>
+            <span class="offer">Popular</span>
+            <h3>Bananas</h3>
+            <p>1 Dozen | Fruits</p>
+            <div class="price">₹60</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🥭</div>
+            <span class="offer">Seasonal</span>
+            <h3>Mangoes</h3>
+            <p>1 Kg | Fruits</p>
+            <div class="price">₹120</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🍊</div>
+            <span class="offer">Fresh Pick</span>
+            <h3>Oranges</h3>
+            <p>1 Kg | Fruits</p>
+            <div class="price">₹80</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🍇</div>
+            <span class="offer">Popular</span>
+            <h3>Grapes</h3>
+            <p>500 g | Fruits</p>
+            <div class="price">₹70</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🥔</div>
+            <span class="offer">Daily Use</span>
+            <h3>Potatoes</h3>
+            <p>1 Kg | Vegetables</p>
+            <div class="price">₹35</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🍅</div>
+            <span class="offer">Fresh Pick</span>
+            <h3>Tomatoes</h3>
+            <p>1 Kg | Vegetables</p>
+            <div class="price">₹40</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🥕</div>
+            <span class="offer">Healthy</span>
+            <h3>Carrots</h3>
+            <p>500 g | Vegetables</p>
+            <div class="price">₹30</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🥦</div>
+            <span class="offer">Fresh Pick</span>
+            <h3>Broccoli</h3>
+            <p>500 g | Vegetables</p>
+            <div class="price">₹55</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🧅</div>
+            <span class="offer">Daily Use</span>
+            <h3>Onions</h3>
+            <p>1 Kg | Vegetables</p>
+            <div class="price">₹45</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🥛</div>
+            <span class="offer">Fresh</span>
+            <h3>Milk</h3>
+            <p>1 Litre | Dairy</p>
+            <div class="price">₹65</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🧈</div>
+            <span class="offer">Popular</span>
+            <h3>Butter</h3>
+            <p>100 g | Dairy</p>
+            <div class="price">₹58</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🧀</div>
+            <span class="offer">Fresh</span>
+            <h3>Cheese</h3>
+            <p>200 g | Dairy</p>
+            <div class="price">₹110</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🍞</div>
+            <span class="offer">Daily Use</span>
+            <h3>Bread</h3>
+            <p>1 Pack | Bakery</p>
+            <div class="price">₹40</div>
+        </div>
+
+        <div class="product">
+            <div class="product-image">🍚</div>
+            <span class="offer">Essential</span>
+            <h3>Rice</h3>
+            <p>1 Kg | Grocery</p>
+            <div class="price">₹75</div>
+        </div>
+
+    </div>
+
+    <div class="banner">
+        <h2>Good Food. Good Mood.</h2>
+        <p>
+            Fresh products, everyday essentials and quality groceries
+            — all in one place.
+        </p>
+    </div>
+
+</section>
+
+<footer id="contact">
+    <h2>FreshMart Grocery Store</h2>
+    <p>Created by Aachal Gupta | Practical 05 | 2026</p>
+    <p>Freshness You Can Trust.</p>
+</footer>
+
+</body>
+</html>
